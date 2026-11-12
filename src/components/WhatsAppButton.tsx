@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const WA_NUMBER = '254796382271'
+const WA_NUMBER = '254707913478'
 const WA_DEFAULT_MSG = encodeURIComponent('Hi NeuroGrowth Tech! I\'d like to learn more about your AI solutions for my business.')
 
 export default function WhatsAppButton() {

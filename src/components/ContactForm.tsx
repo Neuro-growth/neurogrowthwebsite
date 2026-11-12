@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const WA_NUMBER = '254796382271'
+const WA_NUMBER = '254707913478'
 const FORMSPREE_ID = 'mdavdkee' // info@neurogrowthtech.com
 
 const inputStyle: React.CSSProperties = {

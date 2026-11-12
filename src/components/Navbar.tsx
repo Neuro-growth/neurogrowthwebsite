@@ -71,7 +71,7 @@ export default function Navbar() {
         {/* ── BOOK DEMO CTA — hidden on landing page ── */}
         {pathname !== '/' && (
           <a
-            href="https://wa.me/254796382271?text=Hi%20NeuroGrowth%20Tech!%20I%27d%20like%20to%20book%20a%20demo."
+            href="https://wa.me/254707913478?text=Hi%20NeuroGrowth%20Tech!%20I%27d%20like%20to%20book%20a%20demo."
             target="_blank"
             rel="noopener noreferrer"
             className="desktop-nav"
