@@ -18,7 +18,7 @@ export function HomeHero() {
           <Eyebrow tone="dark">{home.hero.eyebrow}</Eyebrow>
           <h1 className="t-display mt-6 text-white font-normal">
             {home.hero.title.before}
-            <span className="text-cyan">{home.hero.title.highlight}</span>
+            <span style={{ color: '#FC734D' }}>{home.hero.title.highlight}</span>
             {home.hero.title.after}
           </h1>
         </div>

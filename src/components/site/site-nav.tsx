@@ -1,11 +1,8 @@
 import * as React from "react";
 import Link from "next/link";
-import { Phone } from "lucide-react";
-import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { NavLinks } from "./nav-links";
 import { MobileMenu } from "./mobile-menu";
-import { site } from "@/content/site";
 
 export function SiteNav() {
   return (
@@ -21,26 +18,10 @@ export function SiteNav() {
         </div>
       </div>
 
-      {/* CENTRE: Brand Logo */}
-      <div className="justify-self-start min-[1100px]:justify-self-center">
-        <Link href="/" aria-label="NeuroGrowth Tech home" className="inline-flex items-center">
-          <Logo size="nav" href={null} priority />
-        </Link>
-      </div>
+      {/* CENTRE: hidden */}
 
-      {/* RIGHT: Phone pill + Book a call CTA */}
+      {/* RIGHT: Book a call CTA */}
       <div className="flex items-center justify-end gap-2">
-        <div className="hidden min-[1100px]:flex">
-          <Button
-            variant="glass"
-            href={`tel:${site.phoneE164}`}
-            className="gap-2"
-          >
-            <Phone className="h-4 w-4 text-cyan shrink-0" aria-hidden="true" />
-            <span>{site.phoneDisplay}</span>
-          </Button>
-        </div>
-
         <Button variant="green" href="/contact">
           <span className="max-[680px]:hidden">Book a call</span>
           <span className="min-[681px]:hidden">Book</span>

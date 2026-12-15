@@ -14,7 +14,7 @@ export const privacyPolicy = {
       body: [
         {
           type: "p",
-          text: "NeuroGrowth (\"NeuroGrowth Tech\", \"we\") of Nairobi, Kenya is the data controller for personal data collected through this website. You can reach us at [info@neurogrowthtech.com](mailto:info@neurogrowthtech.com) or +254 796 382 271.",
+          text: "NeuroGrowth (\"NeuroGrowth Tech\", \"we\") of Nairobi, Kenya is the data controller for personal data collected through this website. You can reach us at [info@neurogrowthtech.com](mailto:info@neurogrowthtech.com) or +254 707 913 478.",
         },
       ],
     },

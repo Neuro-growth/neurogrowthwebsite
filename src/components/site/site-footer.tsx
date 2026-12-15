@@ -192,26 +192,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* GIANT WORDMARK */}
-        <div className="text-white font-sans">
-          <svg
-            viewBox="0 0 1000 150"
-            aria-hidden="true"
-            className="mt-[clamp(48px,7vw,96px)] block h-auto w-full select-none"
-          >
-            <text
-              x="0"
-              y="128"
-              textLength="1000"
-              lengthAdjust="spacingAndGlyphs"
-              fontWeight="500"
-              fontSize="170"
-              fill="currentColor"
-            >
-              NeuroGrowth
-            </text>
-          </svg>
-        </div>
       </div>
 
       {/* BOTTOM BAR */}

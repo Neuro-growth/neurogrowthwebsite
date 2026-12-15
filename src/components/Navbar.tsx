@@ -78,18 +78,18 @@ export default function Navbar() {
             style={{
               flexShrink: 0,
               padding: '10px 24px',
-              background: 'linear-gradient(135deg, #00a83a 0%, #008c2e 40%, #007025 100%)', color: '#fff', fontWeight: 700, fontSize: 14, borderRadius: 999, border: 'none', textDecoration: 'none',
+              background: 'linear-gradient(135deg, #FC734D 0%, #E85A35 40%, #D04520 100%)', color: '#fff', fontWeight: 700, fontSize: 14, borderRadius: 999, border: 'none', textDecoration: 'none',
               fontFamily: 'var(--font-space), sans-serif',
-              boxShadow: '0 0 18px rgba(0,140,46,0.45)',
+              boxShadow: '0 0 18px rgba(252,115,77,0.45)',
               transition: 'all 0.25s',
             }}
             onMouseEnter={e => {
               e.currentTarget.style.transform = 'translateY(-2px)'
-              e.currentTarget.style.boxShadow = '0 0 28px rgba(0,160,55,0.60), 0 6px 24px rgba(0,130,45,0.45)'
+              e.currentTarget.style.boxShadow = '0 0 28px rgba(253,138,104,0.60), 0 6px 24px rgba(252,115,77,0.45)'
             }}
             onMouseLeave={e => {
               e.currentTarget.style.transform = ''
-              e.currentTarget.style.boxShadow = '0 0 18px rgba(0,140,46,0.45)'
+              e.currentTarget.style.boxShadow = '0 0 18px rgba(252,115,77,0.45)'
             }}
           >
             Book Demo
@@ -143,7 +143,7 @@ export default function Navbar() {
           {pathname !== '/' && (
             <Link href="/contact" style={{
               marginTop: 16, padding: '14px 0',
-              background: 'linear-gradient(135deg, #00a83a 0%, #008c2e 40%, #007025 100%)', color: '#fff', fontWeight: 700, fontSize: 15, borderRadius: 999, border: 'none', textDecoration: 'none',
+              background: 'linear-gradient(135deg, #FC734D 0%, #E85A35 40%, #D04520 100%)', color: '#fff', fontWeight: 700, fontSize: 15, borderRadius: 999, border: 'none', textDecoration: 'none',
               textAlign: 'center', display: 'block',
             }}>
               Book Demo

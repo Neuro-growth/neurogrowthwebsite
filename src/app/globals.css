@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "../../node_modules/tw-animate-css/dist/tw-animate.css";
+@import "../../node_modules/shadcn/dist/tailwind.css";
 
 @theme {
   --color-navy: #050D1A;
@@ -9,9 +9,9 @@
   --color-cyan: #00D4FF;
   --color-cyan-deep: #0069A8;
   --color-teal: #00FFCC;
-  --color-green: #00A83A;
-  --color-green-hi: #00C244;
-  --color-green-ink: #03140A;
+  --color-green: #FC734D;
+  --color-green-hi: #FD8A68;
+  --color-green-ink: #1A0500;
   --color-mist: #EEF2F6;
   --color-white: #FFFFFF;
   --color-line: #D6DEE7;

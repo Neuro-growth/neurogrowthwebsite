@@ -187,7 +187,7 @@ export default function ContactForm() {
 
       <button type="submit" disabled={loading} style={{
         marginTop: 24, width: '100%', padding: '15px 0',
-        background: loading ? 'rgba(0,100,30,0.5)' : 'linear-gradient(135deg, #00a83a 0%, #008c2e 40%, #007025 100%)',
+        background: loading ? 'rgba(208,69,32,0.5)' : 'linear-gradient(135deg, #FC734D 0%, #E85A35 40%, #D04520 100%)',
         color: '#fff', fontWeight: 700, fontSize: 16, borderRadius: 999, border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
         fontFamily: 'var(--font-space), sans-serif', transition: 'all 0.25s',
       }}>
