@@ -18,3 +18,7 @@ export * from "./pricing-page";
 export * from "./insights";
 export * from "./contact";
 export * from "./legal";
+export * from "./faq-page";
+export * from "./work";
+export * from "./partners-page";
+export * from "./careers";

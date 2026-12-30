@@ -44,6 +44,42 @@ export const home = {
     title: "Questions, answered.",
     aside: "Something else? Message us on WhatsApp.",
   },
+  // Scroll-driven WebGL hero (desktop only; phones get `hero` above).
+  // Headline lines are split on "|"; `highlight` is the word shown in orange.
+  strandHero: {
+    title: "Intelligent systems for|ambitious African businesses.",
+    highlight: "ambitious",
+    about: {
+      eyebrow: "About NeuroGrowth",
+      title: "One studio.|Every system your growth runs on.",
+      intro:
+        "We build the system, connect it to M-Pesa, WhatsApp and your tools,|and keep improving it after launch.",
+    },
+    solution: {
+      eyebrow: "Four AI systems",
+      title: "Automation that keeps working|after office hours.",
+    },
+    dashboard: {
+      label: "Example dashboard · sample data",
+      menu: ["Overview", "WhatsApp", "Leads", "Payments", "Settings"],
+      kpis: [
+        { label: "Conversations handled", value: "1,284" },
+        { label: "Leads captured", value: "312" },
+        { label: "Avg. first reply", value: "38", unit: "sec" },
+        { label: "Payments reconciled", value: "96", unit: "%" },
+      ],
+      payment: { title: "M-Pesa payment matched", sub: "Invoice #1042 · auto-reconciled", amount: "KSh 4,500" },
+      chart: { title: "Leads", sub: "New leads per day", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
+      activity: {
+        title: "Live activity",
+        items: [
+          { title: "Hot lead from WhatsApp", body: "Asked for a quote on 40 units. Passed to sales with a summary.", time: "2m ago" },
+          { title: "Follow-up sent", body: "Reminder sent to 18 customers who opted in yesterday.", time: "1h ago" },
+        ],
+      },
+      tools: { title: "Connected tools", items: ["M-Pesa", "WhatsApp Business", "HubSpot", "Shopify"] },
+    },
+  },
   contact: {
     eyebrow: "Let's talk",
     title: "Start a conversation",

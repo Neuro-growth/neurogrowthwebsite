@@ -48,7 +48,7 @@ export const termsOfUse = {
       body: [
         {
           type: "p",
-          text: "All website content, visual design, custom graphics, logos, copy and proprietary product names — including **SmartChama** and the **Gikuyu AI Translator** — are the intellectual property of NeuroGrowth or its licensors.",
+          text: "All website content, visual design, custom graphics, logos, copy and proprietary product names — including **Akibora** and the **Gikuyu AI Translator** — are the intellectual property of NeuroGrowth or its licensors.",
         },
         {
           type: "p",

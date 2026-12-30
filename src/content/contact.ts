@@ -7,7 +7,7 @@ export const contactTopics = [
   { key: "growth-systems", label: "Growth Systems" },
   { key: "customer-intelligence", label: "Customer Intelligence" },
   { key: "data-prediction", label: "Data & Prediction" },
-  { key: "smartchama", label: "SmartChama" },
+  { key: "Akibora", label: "Akibora" },
   { key: "gikuyu-translator", label: "Gikuyu AI Translator" },
   { key: "starter", label: "Starter plan" },
   { key: "growth", label: "Growth plan" },

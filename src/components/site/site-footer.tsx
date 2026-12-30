@@ -104,8 +104,28 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/work" className="hover:text-cyan transition-colors">
+                  Our work
+                </Link>
+              </li>
+              <li>
                 <Link href="/insights" className="hover:text-cyan transition-colors">
                   Insights
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-cyan transition-colors">
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link href="/partners" className="hover:text-cyan transition-colors">
+                  Integrations
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className="hover:text-cyan transition-colors">
+                  Careers
                 </Link>
               </li>
               <li>

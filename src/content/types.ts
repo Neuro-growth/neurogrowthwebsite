@@ -32,7 +32,7 @@ export type GalleryItem = ImageRef & {
 export type ProductStatus = "live" | "pilot" | "in-development";
 
 export type Product = {
-  slug: "smartchama" | "gikuyu-translator";
+  slug: "Akibora" | "gikuyu-translator";
   name: string;
   category: string;
   status: ProductStatus;
@@ -114,3 +114,43 @@ export type Value = {
   body: string;
 };
 
+
+export type FaqGroup = {
+  id: string;
+  title: string;
+  items: Faq[];
+};
+
+export type CaseStudy = {
+  slug: string;
+  client: string;
+  industry: string;
+  systems: System["id"][];
+  title: string;
+  summary: string;
+  challenge: string;
+  approach: { title: string; body: string }[];
+  outcome: string;
+  results: Stat[];
+  quote?: { text: string; name: string; role: string; permission: boolean };
+  cover: ImageRef;
+  publishedAt: string;
+  // Only published case studies render anywhere. Flip once the client signs off.
+  published: boolean;
+};
+
+export type PartnerTool = {
+  name: string;
+  category: string;
+  body: string;
+  builds: string[];
+};
+
+export type Role = {
+  slug: string;
+  title: string;
+  type: "Full-time" | "Part-time" | "Contract" | "Internship";
+  location: string;
+  summary: string;
+  open: boolean;
+};

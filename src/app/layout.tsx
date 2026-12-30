@@ -10,6 +10,10 @@ import { cn } from "@/lib/utils";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  // Only load the weights actually used in the design
+  weight: ["400", "500", "600"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -78,6 +82,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={cn(geistSans.variable, "font-sans")}>
+      <head>
+        {/* DNS prefetch for external services */}
+        <link rel="dns-prefetch" href="https://formspree.io" />
+        <link rel="dns-prefetch" href="https://wa.me" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Hint to browser that interaction will happen soon */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </head>
       <body>
         <a
           href="#main"

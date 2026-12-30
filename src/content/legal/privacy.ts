@@ -78,7 +78,7 @@ export const privacyPolicy = {
         },
         {
           type: "p",
-          text: "Links to our products (SmartChama and the Gikuyu AI Translator) take you to separate websites with their own privacy policies.",
+          text: "Links to our products (Akibora and the Gikuyu AI Translator) take you to separate websites with their own privacy policies.",
         },
       ],
     },

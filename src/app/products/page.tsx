@@ -9,7 +9,7 @@ import { CtaBand } from "@/components/blocks/cta-band";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Explore NeuroGrowth Tech's in-house AI platforms: SmartChama for automated community finance and Gikuyu AI Translator for indigenous language preservation.",
+    "Explore NeuroGrowth Tech's in-house AI platforms: Akibora for automated community finance and Gikuyu AI Translator for indigenous language preservation.",
   alternates: { canonical: "/products" },
 };
 

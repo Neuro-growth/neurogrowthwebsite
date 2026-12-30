@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { HomeHero } from "@/components/sections/home/home-hero";
+import { StrandHero } from "@/components/sections/home/strand-hero";
+import { SiteNav } from "@/components/site/site-nav";
 import { AboutSection } from "@/components/sections/home/about-section";
 import { SystemsSection } from "@/components/sections/home/systems-section";
-import { ProductsSection } from "@/components/sections/home/products-section";
-import { ApproachSection } from "@/components/sections/home/approach-section";
-import { TestimonialsSection } from "@/components/sections/home/testimonials-section";
-import { FaqSection } from "@/components/sections/home/faq-section";
-import { ContactSplit } from "@/components/blocks/contact-split";
 import { home } from "@/content/home";
+
+// Heavy below-fold sections — load lazily so they don't block initial render
+const ProductsSection    = dynamic(() => import("@/components/sections/home/products-section").then(m => ({ default: m.ProductsSection })));
+const ApproachSection    = dynamic(() => import("@/components/sections/home/approach-section").then(m => ({ default: m.ApproachSection })));
+const TestimonialsSection= dynamic(() => import("@/components/sections/home/testimonials-section").then(m => ({ default: m.TestimonialsSection })));
+const FaqSection         = dynamic(() => import("@/components/sections/home/faq-section").then(m => ({ default: m.FaqSection })));
+const ContactSplit       = dynamic(() => import("@/components/blocks/contact-split").then(m => ({ default: m.ContactSplit })));
 
 export const metadata: Metadata = {
   title: { absolute: "NeuroGrowth Tech — AI Systems for African Businesses" },
@@ -19,8 +24,17 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 1. Home Hero */}
-      <HomeHero />
+      {/* 1. Home Hero. CSS shows the WebGL strand hero on capable desktops and the
+          static hero everywhere else; StrandHero flips data-strands="off" if WebGL2
+          or data-saver rules it out at runtime. */}
+      <div data-strands="">
+        <div className="strand-only">
+          <StrandHero nav={<SiteNav />} />
+        </div>
+        <div className="strand-fallback">
+          <HomeHero />
+        </div>
+      </div>
 
       {/* 2. About (id="about") */}
       <AboutSection />

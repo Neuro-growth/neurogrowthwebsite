@@ -87,11 +87,22 @@
   }
   html {
     font-family: var(--font-sans);
+    /* Smooth scrolling — but only when no reduced-motion preference */
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
   body {
     background-color: var(--color-mist);
     color: var(--color-ink-2);
     overflow-x: hidden;
+    /* Ensure tap highlights are removed for snappy interactions on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Faster tap response — no 300ms delay */
+  a, button, [role="button"] {
+    touch-action: manipulation;
   }
   :focus-visible {
     outline: 2px solid var(--color-cyan);
@@ -156,6 +167,30 @@
   }
   .section-y {
     padding-block: clamp(80px, 10vw, 140px);
+  }
+  /* Sticky nav — promote to its own compositing layer for smooth slide in/out */
+  .sticky-nav-root {
+    will-change: transform, opacity;
+    contain: layout style;
+  }
+  /* Home hero switch: WebGL strand hero on capable desktops, static hero elsewhere.
+     Keep the media query in sync with CAPABLE_QUERY in strand-hero.tsx. */
+  .strand-only {
+    display: none;
+  }
+  @media (min-width: 821px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+    .strand-only {
+      display: block;
+    }
+    .strand-fallback {
+      display: none;
+    }
+  }
+  [data-strands="off"] .strand-only {
+    display: none;
+  }
+  [data-strands="off"] .strand-fallback {
+    display: block;
   }
   .hero-scrim {
     background:

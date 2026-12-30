@@ -21,7 +21,7 @@ const popularPages = [
   {
     href: "/products",
     title: "Products",
-    description: "See SmartChama and Gikuyu AI Translator.",
+    description: "See Akibora and Gikuyu AI Translator.",
   },
   {
     href: "/pricing",

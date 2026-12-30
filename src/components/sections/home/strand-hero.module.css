@@ -1,0 +1,374 @@
+/* Scroll-driven WebGL hero. Desktop landscape only; see .only / .fallback in globals.css.
+   Sizes use --u, one unit of a 1440x900 design frame scaled to the stage. */
+
+.root {
+  position: relative;
+  /* JS sets the real height (story length + one stage); this keeps layout sane before hydration. */
+  height: calc(100svh - 24px);
+}
+
+.stage {
+  --u: min(calc((100vw - 24px) / 1440), calc((100svh - 24px) / 900));
+  --hi: #ffe3d6;
+  --accent: var(--color-green);
+  position: sticky;
+  top: 12px;
+  height: calc(100svh - 24px);
+  margin: 0 12px;
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-navy);
+  color: var(--color-on-dark);
+}
+
+/* Sticky-nav sentinel: must sit at the end of the scroll track, not after the stage. */
+.end {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nav {
+  position: relative;
+  z-index: 20;
+}
+
+/* text blocks */
+.blk {
+  position: absolute;
+  z-index: 10;
+  will-change: transform, opacity;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  font-size: max(11px, calc(12 * var(--u)));
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--color-on-dark-2);
+  text-transform: uppercase;
+}
+.h {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--color-on-dark);
+}
+.ln {
+  display: block;
+  white-space: pre;
+}
+.dim {
+  opacity: 0.45;
+}
+.hl {
+  color: var(--accent);
+}
+.p {
+  color: var(--color-on-dark-2);
+  font-size: max(15px, calc(17 * var(--u)));
+  line-height: 1.55;
+}
+
+.hero {
+  left: calc(71 * var(--u));
+  top: calc(50% - 185 * var(--u));
+}
+.hero .h {
+  font-size: calc(68 * var(--u));
+  margin-top: calc(26 * var(--u));
+}
+.hero .p {
+  margin-top: calc(26 * var(--u));
+  max-width: calc(560 * var(--u));
+}
+.btns {
+  display: flex;
+  gap: calc(12 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.btn {
+  display: inline-flex;
+}
+
+.about {
+  left: calc(71 * var(--u));
+  top: calc(50% + 40 * var(--u));
+}
+.about .h {
+  font-size: calc(46 * var(--u));
+  margin-top: calc(22 * var(--u));
+}
+.about .p {
+  margin-top: calc(20 * var(--u));
+}
+
+.solution {
+  left: 0;
+  right: 0;
+  top: calc(50% + 150 * var(--u));
+  text-align: center;
+}
+.solution .eyebrow {
+  justify-content: center;
+}
+.solution .h {
+  font-size: calc(42 * var(--u));
+  margin-top: calc(20 * var(--u));
+}
+
+/* example dashboard */
+.dashWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 250 * var(--u));
+  display: flex;
+  justify-content: center;
+  perspective: calc(1400 * var(--u));
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+}
+.dash {
+  width: calc(1262 * var(--u));
+  transform-origin: 50% 0;
+  border-radius: calc(16 * var(--u));
+  background: #0a1628;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  display: grid;
+  grid-template-columns: calc(220 * var(--u)) 1fr;
+  padding: calc(18 * var(--u));
+  gap: calc(18 * var(--u));
+  box-shadow: 0 calc(-30 * var(--u)) calc(80 * var(--u)) rgb(0 0 0 / 0.6);
+  font-size: calc(13 * var(--u));
+  color: var(--color-on-dark);
+}
+.side {
+  border-right: 1px solid rgb(255 255 255 / 0.07);
+  padding-right: calc(14 * var(--u));
+}
+.sideLogo {
+  margin: calc(4 * var(--u)) 0 calc(28 * var(--u)) calc(8 * var(--u));
+}
+.mi {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  height: calc(38 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  border-radius: calc(9 * var(--u));
+  color: var(--color-on-dark-2);
+  margin-bottom: calc(4 * var(--u));
+}
+.mi svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+}
+.miOn {
+  background: linear-gradient(90deg, rgb(252 115 77 / 0.18), rgb(252 115 77 / 0.05));
+  color: #fff;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+  min-width: 0;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  align-items: start;
+  padding: calc(10 * var(--u)) calc(10 * var(--u)) 0;
+}
+.kpi {
+  padding: 0 calc(20 * var(--u));
+  border-left: 1px solid rgb(255 255 255 / 0.08);
+}
+.kpi:first-child {
+  border-left: 0;
+  padding-left: calc(6 * var(--u));
+}
+.kpi small {
+  display: block;
+  color: var(--color-on-dark-3);
+  font-size: calc(12 * var(--u));
+}
+.kpi strong {
+  display: block;
+  font-weight: 400;
+  font-size: calc(26 * var(--u));
+  letter-spacing: -0.02em;
+  margin-top: calc(6 * var(--u));
+}
+.kpi em {
+  font-style: normal;
+  font-size: calc(16 * var(--u));
+  color: var(--color-on-dark-2);
+  margin-left: calc(4 * var(--u));
+}
+.chip {
+  height: calc(32 * var(--u));
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  font-size: calc(12 * var(--u));
+  white-space: nowrap;
+  color: var(--color-on-dark-2);
+}
+.liveDot {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: var(--color-teal);
+}
+.pay {
+  display: flex;
+  align-items: center;
+  height: calc(58 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  padding: 0 calc(16 * var(--u));
+  gap: calc(14 * var(--u));
+}
+.payIc {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: rgb(252 115 77 / 0.18);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.payIc svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+}
+.pay small {
+  display: block;
+  color: var(--color-on-dark-3);
+  font-size: calc(11 * var(--u));
+}
+.payAmt {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: calc(19 * var(--u));
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: calc(12 * var(--u));
+}
+.card {
+  border-radius: calc(12 * var(--u));
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  padding: calc(16 * var(--u));
+}
+.card h5 {
+  font-weight: 400;
+  font-size: calc(15 * var(--u));
+}
+.card h6 {
+  font-weight: 400;
+  font-size: calc(12.5 * var(--u));
+  color: var(--color-on-dark-3);
+  margin-top: calc(2 * var(--u));
+}
+.chart {
+  position: relative;
+  height: calc(150 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+.bars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(22 * var(--u));
+  top: calc(10 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  gap: calc(10 * var(--u));
+}
+.bars i {
+  flex: 1;
+  height: var(--h);
+  border-radius: calc(4 * var(--u)) calc(4 * var(--u)) 0 0;
+  background: linear-gradient(180deg, #fd8a68, #fc734d 60%, #b8492b);
+}
+.xl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  color: var(--color-on-dark-3);
+  font-size: calc(10 * var(--u));
+}
+.news {
+  margin-top: calc(16 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+.news > div {
+  display: grid;
+  grid-template-columns: calc(14 * var(--u)) 1fr auto;
+  gap: calc(4 * var(--u));
+}
+.news b {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: var(--color-cyan);
+  margin-top: calc(6 * var(--u));
+}
+.news small {
+  display: block;
+  color: var(--color-on-dark-3);
+  font-size: calc(10.5 * var(--u));
+  line-height: 1.5;
+  margin-top: calc(5 * var(--u));
+}
+.news span {
+  color: var(--color-on-dark-3);
+  font-size: calc(10 * var(--u));
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(12 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+.tools > div {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  height: calc(56 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  padding: 0 calc(14 * var(--u));
+  font-size: calc(12.5 * var(--u));
+}
+.tools .liveDot {
+  margin-left: auto;
+}

@@ -13,35 +13,32 @@ export function StickyNav() {
   const pathname = usePathname();
 
   React.useEffect(() => {
-    const sentinel = document.getElementById("hero-end");
-
-    if (sentinel && typeof IntersectionObserver !== "undefined") {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          const isPastHero =
-            !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          setVisible(isPastHero);
-        },
-        { threshold: 0 }
-      );
-
-      observer.observe(sentinel);
-      return () => observer.disconnect();
-    }
+    // The home page renders two heroes (static + WebGL) and CSS shows one of
+    // them, so check every sentinel and only trust the one that is displayed.
+    // A scroll check rather than an IntersectionObserver: jumps (anchor links,
+    // fast flings) can skip a zero-height sentinel without it ever intersecting.
+    const sentinels = [
+      ...document.querySelectorAll<HTMLElement>("#hero-end, [data-hero-end]"),
+    ];
 
     let rafId: number | null = null;
+    const update = () => {
+      rafId = null;
+      const sentinel = sentinels.find((s) => s.offsetParent !== null);
+      setVisible(
+        sentinel ? sentinel.getBoundingClientRect().top < 0 : window.scrollY > 400
+      );
+    };
     const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        setVisible(window.scrollY > 400);
-        rafId = null;
-      });
+      if (rafId === null) rafId = window.requestAnimationFrame(update);
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [pathname]);
@@ -49,7 +46,7 @@ export function StickyNav() {
   return (
     <div
       className={cn(
-        "fixed z-40 top-[calc(env(safe-area-inset-top,0px)+12px)] left-2 right-2 min-[681px]:left-3 min-[681px]:right-3 mx-auto max-w-[1280px] transition-[transform,opacity] duration-300 ease-out-soft",
+        "sticky-nav-root fixed z-40 top-[calc(env(safe-area-inset-top,0px)+12px)] left-2 right-2 min-[681px]:left-3 min-[681px]:right-3 mx-auto max-w-[1280px] transition-[transform,opacity] duration-300 ease-out-soft",
         visible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "-translate-y-[140%] opacity-0 pointer-events-none"

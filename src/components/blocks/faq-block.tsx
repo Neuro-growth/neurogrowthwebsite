@@ -11,6 +11,8 @@ export interface FaqBlockProps {
   aside?: React.ReactNode;
   items: Faq[];
   background?: "white" | "mist";
+  /** Emit FAQPage JSON-LD. Turn off where the same questions are marked up on another page. */
+  schema?: boolean;
   className?: string;
 }
 
@@ -21,6 +23,7 @@ export function FaqBlock({
   aside,
   items,
   background = "white",
+  schema = true,
   className,
 }: FaqBlockProps) {
   if (!items || items.length === 0) {
@@ -50,10 +53,12 @@ export function FaqBlock({
       )}
     >
       {/* FAQPage JSON-LD Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       <div className="container-site grid grid-cols-12 gap-6 items-start">
         {/* Left Sticky Column */}

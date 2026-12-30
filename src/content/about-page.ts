@@ -24,7 +24,7 @@ export const aboutPage = {
     p1: "NeuroGrowth Tech began with a simple frustration: the AI tools everyone talked about were built for markets with fast internet, card payments and English-only customers. Businesses here run on M-Pesa, WhatsApp and relationships.",
     p2Parts: [
       { text: "So we built our own products first. " },
-      { text: "SmartChama", href: "/products/smartchama" },
+      { text: "Akibora", href: "/products/Akibora" },
       { text: " brings automated bookkeeping and loans to savings groups. The " },
       { text: "Gikuyu AI Translator", href: "/products/gikuyu-translator" },
       { text: " brings a local language into modern software. Both are live in production." },
