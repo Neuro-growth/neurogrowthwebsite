@@ -68,12 +68,13 @@ export function Logo({
   const logo = (
     <span
       className={cn(
-        "inline-flex items-center gap-[0.28em] text-white text-[length:calc(var(--logo-h)*0.5)]",
+        "inline-flex items-center gap-[0.5em] text-white text-[length:calc(var(--logo-h)*0.5)]",
         className
       )}
       style={{ "--logo-h": `${height}px` } as React.CSSProperties}
     >
       <LogoMark size={height} />
+      {!markOnly && <span aria-hidden="true" className="h-[1.4em] w-px shrink-0 bg-white/30" />}
       {!markOnly && (
         <span className="whitespace-nowrap font-medium leading-none tracking-[-0.03em]">
           NeuroGrowth
