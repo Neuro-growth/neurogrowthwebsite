@@ -1,5 +1,8 @@
 'use client'
 
+// Prevent static prerendering — this page uses browser APIs (WebGL, innerHeight)
+export const dynamic = 'force-dynamic'
+
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
@@ -530,9 +533,17 @@ export default function LandingPage() {
     }
   }, [])
 
+  const [winH, setWinH] = useState(0)
+  useEffect(() => {
+    setWinH(window.innerHeight)
+    const onResize = () => setWinH(window.innerHeight)
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   const navAlpha = clamp(introFrac*3)
   const heroAlpha = clamp(introFrac*2.5) * (1 - clamp((scrollFrac-0.3)/0.2))
-  const heroY = -scrollFrac*0.5*innerHeight*0.6
+  const heroY = -scrollFrac*0.5*winH*0.6
 
   return (
     <div style={{ position:'relative', background: C.bg, minHeight:'100vh', overflowX:'hidden' }}>
