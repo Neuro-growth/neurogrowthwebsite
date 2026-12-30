@@ -2,6 +2,15 @@
 @import "../../node_modules/tw-animate-css/dist/tw-animate.css";
 @import "../../node_modules/shadcn/dist/tailwind.css";
 
+/* Logo sprout gradient (root to tip); the tip itself is --color-green (orange).
+   Kept out of @theme: SVG stop colours are read through var(), and Tailwind only
+   emits theme variables that a utility uses. */
+:root {
+  --color-sprout-blue: #1791FE;
+  --color-sprout-teal: #10D8CE;
+  --color-sprout-green: #2AFA9E;
+}
+
 @theme {
   --color-navy: #050D1A;
   --color-navy-2: #0A1628;

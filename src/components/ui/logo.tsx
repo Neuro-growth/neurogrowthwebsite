@@ -21,10 +21,14 @@ const heights: Record<Exclude<LogoSize, number>, number> = {
 };
 
 /**
- * The NeuroGrowth mark: an "N" drawn as one continuous line that rises into a
- * node. The line follows `currentColor`; the node is the brand orange.
+ * The NeuroGrowth mark: a neuron that is also a sprout. One stem, two
+ * dendrites ending in hollow synapse nodes, and an orange tip. The stem runs
+ * a blue-to-green gradient; colours come from the `sprout-*` tokens.
  */
 export function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
+  // useId can contain characters that break url(#…) references, so strip them.
+  const id = `ng-sprout${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const stroke = `url(#${id})`;
   return (
     <svg
       width={size}
@@ -34,15 +38,21 @@ export function LogoMark({ size = 36, className }: { size?: number; className?: 
       aria-hidden="true"
       className={cn("shrink-0", className)}
     >
-      <path
-        d="M13 37V15L33 33V18.4"
-        stroke="currentColor"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="33" cy="11.5" r="4.6" className="stroke-green" strokeWidth="2.6" />
-      <circle cx="33" cy="11.5" r="1.7" className="fill-green" />
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="12" y1="30" x2="36" y2="20">
+          <stop offset="0" className="[stop-color:var(--color-sprout-blue)]" />
+          <stop offset="0.5" className="[stop-color:var(--color-sprout-teal)]" />
+          <stop offset="1" className="[stop-color:var(--color-sprout-green)]" />
+        </linearGradient>
+      </defs>
+      <g stroke={stroke} strokeLinecap="round">
+        <path d="M24 42V18.4" strokeWidth="3.2" />
+        <path d="M24 34C17.5 33.6 13.2 28.8 13.2 22.6" strokeWidth="3.2" />
+        <path d="M24 27.5C30.6 27.1 34.8 22.4 34.8 16.2" strokeWidth="3.2" />
+        <circle cx="13.2" cy="19.4" r="3.2" strokeWidth="2.4" />
+        <circle cx="24" cy="15.2" r="3.2" strokeWidth="2.4" />
+      </g>
+      <circle cx="34.8" cy="12.6" r="3.6" className="fill-green" />
     </svg>
   );
 }
